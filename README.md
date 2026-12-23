@@ -1,46 +1,62 @@
-# BBC news NLP Sequential Classifier
+# BBC News Sentiment
 
-An end-to-end natural language processing pipeline and sequential deep learning classifier for multi-class document categorization.
+Measures how positive or negative news headlines are over time.
 
-# Overview
-Parsing and categorizing large flows of textual news feeds is computationally expensive for editorial teams. Standard keyword matching is too fragile to capture context. `BBC News Classifier` implements a deep learning pipeline that preprocesses raw documents, extracts sentiment values, models word frequencies, and trains a sequential neural network (Keras) to classify documents into categorical classes (e.g., tech, business, politics), illustrating document intelligence processing at scale.
+<!-- demo:start -->
+[![Watch the demo of BBC News Sentiment](https://sreechakra180.github.io/project-videos/bbc-news-classification/thumb.jpg)](https://sreechakra180.github.io/project-videos/bbc-news-classification/)
 
-# Core Engineering Highlights
-* **Multi-Stage Text Preprocessing**: Integrates regex token cleaning, stopword removal, and word stemming via NLTK (PorterStemmer).
-* **VADER Sentiment Indexing**: Calculates sentiment polarity scores for text segments, injecting behavioral metrics into the feature pipeline.
-* **Sequential Neural Network**: Implements a Keras-based deep neural network with multiple dense layers optimized for multi-class classification.
-* **Exploratory Data Visualizations**: Generates word clouds and data distribution grids using Seaborn and Plotly.
+**[Watch the video](https://sreechakra180.github.io/project-videos/bbc-news-classification/)** (2:55, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/bbc-news-classification/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-# What Makes This Project Different
-This pipeline combines lexical NLP techniques (stemming, tokenizing) with emotional sentiment profiling (VADER) and sequential deep learning models (Keras). By feeding structured text characteristics and sentiment dimensions into a deep neural net, the model learns complex vocabulary patterns, making it highly robust against shifts in writing style compared to basic Naive Bayes models.
+**Status:** Completed - full script run
+<!-- demo:end -->
 
-# System Architecture
+## The problem
+
+News often feels negative. Is it really, and does it change over time?
+
+## What it does
+
+- 37,673 news items
+- Text cleaning and word clouds
+- Sentiment of titles and descriptions
+- Trend by month
+
+## How it works
+
 ```mermaid
-graph TD
-    Raw[Raw CSV News Data] --> |Regex Clean| Token[NLTK Tokenizer]
-    Token --> |Stemming| Stem[Porter Stemmer]
-    Stem --> |TF-IDF / Frequency| Vector[Feature Vectors]
-    Raw --> |VADER Analyzer| Sentiment[Sentiment Scores]
-    Vector & Sentiment --> |Input Layer| Keras[Keras Sequential DNN]
-    Keras --> |Softmax Output| Prediction[Document Category]
+flowchart LR
+    n00["News file<br/>bbc_news.csv"]
+    n10["Cleaning<br/>Stop words, stemming"]
+    n20["VADER<br/>Sentiment score"]
+    n30["Charts<br/>Words, hours, trend"]
+    n00 --> n10
+    n10 --> n20
+    n20 --> n30
 ```
-* **ETL Pipeline**: Extracts raw CSV news articles, running tokenization and stemming.
-* **Feature Engineering**: Combines numerical sentiment vectors with text vocabulary frequencies.
-* **Deep Learning Classifier**: Multi-layer Sequential network classifying content into target fields.
 
-# Tech Stack & Engineering Rationale
-* **Keras / TensorFlow** -> Efficient computation of multi-class dense network layers.
-* **NLTK** -> Specialized, production-tested text tokenization and stemming libraries.
-* **VaderSentiment** -> Fast, rule-based sentiment extraction requiring zero GPU overhead.
-* **Plotly & Seaborn** -> Dynamic, interactive exploratory data charts.
+| Part | Where | What it does |
+|---|---|---|
+| Script | `BBC_News_Code.py` | Full analysis |
+| Data | `bbc_news.csv` | Titles, dates, descriptions |
+| Charts | `outputs/` | Charts saved from a full run |
 
-# Engineering Challenges Solved
-* **Dimensionality Explosion & Sparse Vectors**: High-vocabulary datasets result in extremely sparse matrices that slow down neural network training. The pipeline implements strict token pruning (filtering stopwords and stemming word roots) before vector transformation, reducing input features to a dense, computationally efficient matrix.
+## Design decisions
 
-# Future Expansion
-* **BERT Embeddings Integration**: Replace TF-IDF/word frequency layers with high-dimensional contextual embeddings from BERT.
-* **API Inference Service**: Wrap the model in an asynchronous FastAPI server for real-time categorizations.
-* **Model Versioning**: Implement MLflow to version datasets, parameters, and model weights.
+- VADER needs no training data
+- Both titles and descriptions are scored
 
-# Developer Notes
-This project was designed to test the combination of deep neural architectures and semantic feature extraction. The pipeline evolved through multiple iterations, testing different hidden layer configurations and dropout rates to prevent overfitting on the training news dataset.
+## Run it
+
+```
+pip install pandas nltk vaderSentiment wordcloud seaborn plotly keras
+python BBC_News_Code.py
+```
+
+## Built with
+
+Python, pandas, NLTK, VADER, WordCloud, Matplotlib
+
+## Known limits
+
+- Sentiment is scored after stemming, which hides some words from VADER
+- The folder name says classification, but no topic classifier is trained
