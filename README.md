@@ -5,7 +5,7 @@ Measures how positive or negative news headlines are over time.
 <!-- demo:start -->
 [![Watch the demo of BBC News Sentiment](https://sreechakra180.github.io/project-videos/bbc-news-classification/thumb.jpg)](https://sreechakra180.github.io/project-videos/bbc-news-classification/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/bbc-news-classification/)** (2:55, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/bbc-news-classification/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/bbc-news-classification/)** (3:08, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/bbc-news-classification/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Completed - full script run
 <!-- demo:end -->
